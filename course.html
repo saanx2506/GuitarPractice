@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course — Lead Guitar Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="course.html">
+<main>
+  <div class="row spread">
+    <div>
+      <h2>The 52-week lead guitar course</h2>
+      <p class="sub">Rock &amp; blues lead guitar from absolute beginner to playing a set of your own. About 45 minutes a day, 5 days a week.</p>
+    </div>
+    <div class="row no-print">
+      <button class="btn" id="expandAll">Expand all</button>
+      <button class="btn" id="printBtn">🖨 Print the plan</button>
+    </div>
+  </div>
+
+  <div class="grid c2" style="margin-bottom:14px">
+    <div class="card" id="startCard"></div>
+    <div class="card">
+      <h3>How a practice day works</h3>
+      <div id="sessionTable"></div>
+      <p class="small" style="margin-top:8px">Short on time? Use the 30-minute column. Have more? Use the 60-minute one. Take a 5-minute break if you feel tired or tense.</p>
+    </div>
+  </div>
+
+  <div class="grid c2" style="margin-bottom:6px">
+    <div class="card"><h3>The weekly rhythm</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;color:#c9d6e3" id="dayList"></ul>
+      <p class="small" style="margin-top:6px">Weekends are optional: play songs you love, jam, or rest. Resting matters.</p></div>
+    <div class="card"><h3>What you will be able to do after 52 weeks</h3><ul style="margin:0;padding-left:18px;font-size:13.5px;color:#c9d6e3" id="skills"></ul></div>
+  </div>
+
+  <div class="callout key"><b>Rules of the course</b><p>1) Move on when the <em>"ready when"</em> box of the week is true, not when the calendar says so. If a week takes you two weeks, that is fine: the plan has no deadline, only an order. 2) If you miss a day, carry on, never "catch up" by doubling the next day. 3) Slow and clean beats fast and sloppy: every tempo increase is earned with three clean repetitions. 4) Stop for sharp pain, numbness or tingling.</p></div>
+
+  <div id="plan"></div>
+</main>
+<script src="js/music.js"></script>
+<script src="js/app.js"></script>
+<script src="data.js"></script>
+<script src="course-data.js"></script>
+<script src="js/course.js"></script>
+</body>
+</html>

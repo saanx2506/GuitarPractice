@@ -3,51 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Theory — Guitar Lab</title>
+<title>Theory — Lead Guitar Lab</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <h1>GUITAR <span>LAB</span></h1>
-  <nav>
-    <a href="index.html">Dashboard</a>
-    <a href="theory.html" class="active">Theory</a>
-    <a href="practice.html">Practice</a>
-  </nav>
-</header>
+<body data-page="theory.html">
 <main>
-  <h2>Theory — Full Study Sequence</h2>
-  <p class="sub">13 modules. Hover any <span class="term" data-def="Like this.">highlighted term</span> for a definition. Each module has a YouTube lesson and practice exercises.</p>
-  <div class="grid" id="theoryList"></div>
+  <div class="row spread" style="margin-bottom:6px">
+    <div>
+      <h2>Music theory for lead guitarists</h2>
+      <p class="sub" style="margin:0">18 chapters in plain English, in the order you need them. Click any <span class="term" tabindex="0" data-def="Like this: a short definition appears when you hover or tap.">dotted term</span> for a definition and click any fretboard note to hear it.</p>
+    </div>
+    <div style="min-width:200px"><div class="small" id="overall">0 of 18 chapters done</div><div class="bar"><span id="overallBar" style="width:0"></span></div></div>
+  </div>
+  <div class="theory-layout">
+    <aside class="toc" id="toc"><input type="text" id="tocSearch" placeholder="Search chapters or topics…"><div id="tocList"></div></aside>
+    <article id="chapters"></article>
+  </div>
 </main>
-<footer>Original companion site. Theory restated in original words.</footer>
-<script src="data.js"></script>
-<script>
-const wrap = document.getElementById("theoryList");
-MODULES.forEach(m=>{
-  const el = document.createElement("div");
-  el.className = "card lesson";
-  el.id = "m" + m.id;
-  let html = `<span class="tag">Step ${String(m.id).padStart(2,'0')}</span>
-    <h3>${m.icon} ${m.title}</h3>
-    <p style="margin:4px 0 10px;color:var(--muted);font-size:13px">${m.description}</p>`;
-  m.sections.forEach(s=>{
-    html += `<h4>${s.h}</h4><div class="lesson-body">${s.body}</div>`;
-  });
-  html += `<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px">`;
-  html += `<a class="video-link" href="https://www.youtube.com/results?search_query=${encodeURIComponent(m.youtube)}" target="_blank">▶ YouTube: ${m.youtube}</a>`;
-  m.exercises.forEach(ex=>{
-    html += `<button class="more" data-ex="${ex}">Practice ${ex} →</button>`;
-  });
-  html += `</div>`;
-  el.innerHTML = html;
-  el.querySelectorAll(".more").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      window.location.href = "practice.html?ex=" + btn.dataset.ex;
-    });
-  });
-  wrap.appendChild(el);
-});
-</script>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/figures.js"></script>
+<script src="js/theory-core.js"></script>
+<script src="js/theory-a.js"></script>
+<script src="js/theory-b.js"></script>
+<script src="js/theory-c.js"></script>
+<script src="js/theory.js"></script>
 </body>
 </html>

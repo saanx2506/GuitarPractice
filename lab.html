@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Lab — Lead Guitar Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="lab.html">
+<main>
+  <h2>Scale Lab</h2>
+  <p class="sub">Pick a key and a scale and see it on the neck, in every position, with tab. Click any dot to hear it.</p>
+  <div class="tabs" id="tabs"><button class="on" data-t="explorer">Scale explorer</button><button data-t="trainer">Note trainer</button><button data-t="keys">Key cheat-sheet</button></div>
+
+  <section id="p-explorer">
+    <div class="controls">
+      <div class="f">Key<select id="root"></select></div>
+      <div class="f">Scale / arpeggio<select id="scale"></select></div>
+      <div class="f">Labels<select id="label"><option value="name">Note names</option><option value="degree">Scale degrees</option><option value="fret">Fret numbers</option><option value="none">Dots only</option></select></div>
+      <div class="f">Fret range (neck view)<select id="range"><option value="0-12">0 - 12</option><option value="0-17" selected>0 - 17</option><option value="5-17">5 - 17</option><option value="12-24">12 - 24</option></select></div>
+    </div>
+    <div class="posbtns" id="posbtns"></div>
+    <div class="fig" id="board"></div>
+    <div class="row" style="margin:8px 0">
+      <button class="btn primary" id="playBtn">▶ Play scale</button>
+      <label class="inline">Speed <input type="range" id="spd" min="60" max="240" value="140"></label>
+      <span class="small" id="status"></span>
+    </div>
+    <div class="grid c2">
+      <div class="card"><h3 id="infoTitle"></h3><div class="notechips" id="chips"></div><p id="formula"></p><p id="about" style="color:#c9d6e3"></p><p id="related"></p></div>
+      <div class="card"><h3>Tab for this shape</h3><pre class="tab" id="tabout" style="margin:6px 0 0"></pre><p class="small" id="tabnote"></p></div>
+    </div>
+  </section>
+
+  <section id="p-trainer" class="hidden">
+    <div class="controls">
+      <div class="f">Game<select id="gmode"><option value="find">Find the note on a string</option><option value="name">Name the dot</option></select></div>
+      <div class="f">Strings<select id="gstr"><option value="all">All six</option><option value="EA">Low E and A only</option><option value="DG">D and G</option><option value="Be">B and high e</option><option value="E">Low E only</option><option value="A">A string only</option></select></div>
+      <div class="f">Notes<select id="gnotes"><option value="nat">Natural notes only</option><option value="all">Including sharps / flats</option></select></div>
+      <div class="f">Frets<select id="gfrets"><option value="12">0 - 12</option><option value="7">0 - 7</option><option value="15">0 - 15</option></select></div>
+    </div>
+    <div class="card" style="margin-bottom:10px"><div class="row spread"><div style="font-size:20px" id="prompt">Press Start</div>
+      <div class="row"><span class="small">Score: <span class="score" id="sc">0 / 0</span> · Streak: <span class="score" id="stk">0</span></span><button class="btn primary" id="gstart">Start</button></div></div>
+      <div id="answers" class="row hidden" style="margin-top:8px"></div></div>
+    <div class="fig" id="gboard"></div>
+    <p class="small">Tip: master the low E and A strings first. Everything else follows from the octave shapes (Theory, chapter 2).</p>
+  </section>
+
+  <section id="p-keys" class="hidden">
+    <p class="sub">Every key at a glance. The "Box 1 fret" column tells you where to put your index finger on the low E string to play the minor pentatonic of the relative minor.</p>
+    <div class="grid c2"><div class="fig" id="circleBox" style="text-align:center"></div><div class="card"><h3>Reading the table</h3>
+      <ul style="font-size:14px;color:#c9d6e3;padding-left:18px"><li><b>Major scale</b>: all the notes of the key.</li><li><b>Relative minor</b>: same notes, home note 3 frets lower.</li><li><b>Minor pentatonic</b>: the five-note scale of the relative minor.</li><li><b>Box 1 fret</b>: the low-E fret where the relative minor's root is.</li></ul></div></div>
+    <div class="table-wrap"><table class="table" id="keytable"></table></div>
+  </section>
+</main>
+<script src="js/music.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>
